@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/tests.dir/tests/connectionpool_test.cpp.o -o tests  libcore_lib.a 

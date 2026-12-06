@@ -1,0 +1,23 @@
+Start testing: Dec 06 14:24 PST
+----------------------------------------------------------
+1/1 Testing: RunTests
+1/1 Test: RunTests
+Command: "/home/alee801/ratelimiter/build/tests"
+Directory: /home/alee801/ratelimiter/build
+"RunTests" start time: Dec 06 14:24 PST
+Output:
+----------------------------------------------------------
+Starting connectionpool tests...
+Instantiated ConnectionPool
+Thread 140456398681664 spawned.
+Thread 140456381896256 spawned.
+Thread 140456390288960 spawned.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"RunTests" end time: Dec 06 14:24 PST
+"RunTests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 06 14:24 PST
