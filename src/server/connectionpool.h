@@ -15,6 +15,9 @@ struct Connection{
     int port;
     connection_handler ch;
     void operator()(){ch(domain, port);}
+
+    Connection(std::string d, int p, connection_handler f)
+    : domain(std::move(d)), port(p), ch(std::move(f)) {}
 };
 
 class ConnectionPool{
@@ -26,6 +29,7 @@ class ConnectionPool{
         std::queue<Connection> connection_queue;
         std::mutex cv_mutex;
         std::atomic<bool> die{false};
+        std::atomic<int> active{0};
 
         void worker_thread();
     
@@ -34,6 +38,10 @@ class ConnectionPool{
 
         ~ConnectionPool();
 
-        int queue_connection(Connection& c);
+        int queue_connection(const Connection& c);
+        int queue_connection(Connection&& c);
+
+        int get_num_active();
+        int get_num_tasks();
         
 };
