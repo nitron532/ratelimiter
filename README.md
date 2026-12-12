@@ -6,3 +6,4 @@ Todos:
 - HTTP / HTTPS manual crafting
 - TLS with mkcert for HTTPS
 - Rate Limiter for the server API (sliding window, token bucket modes, maybe other modes if i find something cool)
+- TCP syn cookies
