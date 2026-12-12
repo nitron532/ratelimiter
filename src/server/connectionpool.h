@@ -12,12 +12,12 @@ using connection_handler = std::function<void(std::string, int)>;
 
 struct Connection{
     std::string domain;
-    int port;
+    int fd;
     connection_handler ch;
-    void operator()(){ch(domain, port);}
+    void operator()(){ch(domain, fd);}
 
-    Connection(std::string d, int p, connection_handler f)
-    : domain(std::move(d)), port(p), ch(std::move(f)) {}
+    Connection(std::string d, int fd, connection_handler f)
+    : domain(std::move(d)), fd(fd), ch(std::move(f)) {}
 };
 
 class ConnectionPool{
@@ -38,8 +38,8 @@ class ConnectionPool{
 
         ~ConnectionPool();
 
-        int queue_connection(const Connection& c);
-        int queue_connection(Connection&& c);
+        int enqueue_connection(const Connection& c);
+        int enqueue_connection(Connection&& c);
 
         int get_num_active();
         int get_num_tasks();

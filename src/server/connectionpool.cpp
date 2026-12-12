@@ -39,7 +39,7 @@ void ConnectionPool::worker_thread(){
     // std::cout << "Thread " << std::this_thread::get_id() << " says: \"" << "AAA im dyinggg\"" << std::endl;
 }
 
-int ConnectionPool::queue_connection(const Connection& c){
+int ConnectionPool::enqueue_connection(const Connection& c){
     std::lock_guard<std::mutex> lk(this->cv_mutex);
     if (this->connection_queue.size() >= this->queue_limit){
         return 1; // queue full, connection is dropped
@@ -48,7 +48,7 @@ int ConnectionPool::queue_connection(const Connection& c){
     this->cv.notify_one();
     return 0;
 }
-int ConnectionPool::queue_connection(Connection&& c){
+int ConnectionPool::enqueue_connection(Connection&& c){
     std::lock_guard<std::mutex> lk(this->cv_mutex);
     if (this->connection_queue.size() >= this->queue_limit){
         return 1; // queue full, connection is dropped

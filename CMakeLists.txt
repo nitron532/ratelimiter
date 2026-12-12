@@ -6,6 +6,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_library(core_lib STATIC
     src/server/connectionpool.cpp
+    src/server/server.cpp
 )
 
 target_include_directories(core_lib PUBLIC src)

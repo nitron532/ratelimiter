@@ -6,7 +6,7 @@ int main(){
     ConnectionPool cp(3,6);
     std::cout << "Instantiated ConnectionPool" << std::endl;
     for(int i = 0; i < 3; i++){
-        cp.queue_connection(Connection(std::string("local domain"), i, [](std::string domain, int port){
+        cp.enqueue_connection(Connection(std::string("local domain"), i, [](std::string domain, int port){
             std::cout << "domain: " << domain << " port: " << port << std::endl;
         }));
     }
